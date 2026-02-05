@@ -6,4 +6,14 @@ document.addEventListener("DOMContentLoaded", function() {
       bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast'), {autohide: false}).show();
     }
     });
+  
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      const toastElement = document.getElementById('liveToast');
+      const toast = bootstrap.Toast.getInstance(toastElement);
+      if (toast) {
+        toast.hide();
+      }
+    }
+  });
 });
